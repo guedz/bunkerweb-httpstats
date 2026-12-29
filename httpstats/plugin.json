@@ -1,0 +1,55 @@
+{
+  "id": "httpstats",
+  "name": "HTTP Stats",
+  "description": "Statistiques des erreurs HTTP 4xx/5xx et des débits par IP depuis les logs d'accès, rapports HTML/CSV à la demande depuis l'interface web (calibrage Bad Behavior / Limit Requests inclus).",
+  "version": "1.0.0",
+  "stream": "no",
+  "settings": {
+    "USE_HTTPSTATS": {
+      "context": "global",
+      "default": "no",
+      "help": "Activer la page HTTP Stats de l'interface web (analyses des logs d'accès à la demande).",
+      "id": "use-httpstats",
+      "label": "Activer HTTP Stats",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "HTTPSTATS_LOG_PATH": {
+      "context": "global",
+      "default": "/var/log/bunkerweb",
+      "help": "Dossier(s) ou fichier(s) de logs d'accès, séparés par des espaces, tels que vus par le conteneur de l'interface web (monter le dossier des logs dans ce conteneur). Les rotations .gz sont lues.",
+      "id": "httpstats-log-path",
+      "label": "Chemin des logs (vu par l'UI)",
+      "regex": "^.+$",
+      "type": "text"
+    },
+    "HTTPSTATS_LOG_PATTERN": {
+      "context": "global",
+      "default": "access.log*",
+      "help": "Motif par défaut des fichiers à lire dans les dossiers (ex : access.log*, *.log*). Modifiable à chaque analyse.",
+      "id": "httpstats-log-pattern",
+      "label": "Motif des fichiers de logs",
+      "regex": "^[^/\\s]+$",
+      "type": "text"
+    },
+    "HTTPSTATS_KEEP_REPORTS": {
+      "context": "global",
+      "default": "30",
+      "help": "Nombre de rapports conservés dans l'historique (les plus anciens sont supprimés).",
+      "id": "httpstats-keep-reports",
+      "label": "Rapports conservés",
+      "regex": "^[1-9]\\d{0,3}$",
+      "type": "text"
+    },
+    "HTTPSTATS_MAX_RUNNING": {
+      "context": "global",
+      "default": "1",
+      "help": "Nombre maximal d'analyses simultanées (chaque analyse consomme un cœur CPU pendant 1 à quelques minutes).",
+      "id": "httpstats-max-running",
+      "label": "Analyses simultanées max",
+      "regex": "^[1-9]$",
+      "type": "text"
+    }
+  },
+  "jobs": []
+}
