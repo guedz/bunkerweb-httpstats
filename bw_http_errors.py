@@ -307,7 +307,7 @@ def open_log(path: str):
 
 
 def expand_inputs(inputs: list[str], pattern: str, recursive: bool) -> list[str]:
-    """Remplace chaque dossier par les fichiers qu'il contient correspondant au motif."""
+    """Remplace chaque dossier par les fichiers qu'il contient correspondant au(x) motif(s)."""
     files: list[str] = []
     for item in inputs:
         if item == "-":
@@ -315,7 +315,8 @@ def expand_inputs(inputs: list[str], pattern: str, recursive: bool) -> list[str]
             continue
         p = Path(item)
         if p.is_dir():
-            found = p.rglob(pattern) if recursive else p.glob(pattern)
+            found = {f for pat in pattern.split()
+                     for f in (p.rglob(pat) if recursive else p.glob(pat))}
             matched = sorted((f for f in found if f.is_file()),
                              key=lambda f: f.stat().st_mtime)
             if not matched:
@@ -2523,7 +2524,7 @@ def build_parser() -> argparse.ArgumentParser:
                    help="fichier(s) et/ou dossier(s) de logs (.log, .gz, '-' pour stdin). "
                         "Un dossier est parcouru avec --pattern. Défaut : /var/log/bunkerweb")
     p.add_argument("--pattern", default="*.log*",
-                   help="motif des fichiers à lire dans un dossier (défaut : '*.log*', "
+                   help="motif(s) des fichiers à lire dans un dossier, séparés par des espaces (défaut : '*.log*', "
                         "ex : access.log, access.log.2.gz, access.log-20261204.gz)")
     p.add_argument("-r", "--recursive", action="store_true",
                    help="parcourir aussi les sous-dossiers")

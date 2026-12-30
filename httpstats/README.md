@@ -43,7 +43,7 @@ En ligne de commande, `bw_http_errors.py --lang en` produit le rapport HTML en a
 navigateur ──POST──▶ UI BunkerWeb (actions.py) ──lance──▶ httpstats_runner.py (processus détaché)
                                                           └─ httpstats_engine.py (= bw_http_errors.py)
                                                              lit les logs, écrit report.html / .csv / sortie
-page /plugins/httpstats ◀── lit l'état et les fichiers dans /var/tmp/bunkerweb/httpstats (conteneur UI)
+page /plugins/httpstats ◀── lit l'état et les fichiers dans HTTPSTATS_WORK_DIR (conteneur UI)
 ```
 
 - **L'analyse tourne dans le conteneur de l'interface web.** C'est donc lui qui doit voir les logs.
@@ -52,107 +52,64 @@ page /plugins/httpstats ◀── lit l'état et les fichiers dans /var/tmp/bunk
 - La page se rafraîchit toute seule pendant l'analyse, qui peut être annulée. La durée dépend du volume de logs :
   - mode erreurs : environ 100 000 à 160 000 lignes par seconde ;
   - mode débit : environ deux fois plus lent (simulation Bad Behavior / Limit).
-- Les **actions** (lancer, télécharger, supprimer) sont réservées aux **administrateurs** de l'UI : c'est une
-  règle de BunkerWeb pour les POST des pages plugin. Tous les champs sont validés. Le chemin des logs n'est
+- La page et les rapports sont réservés aux **administrateurs** de l'UI, comme la page des logs de BunkerWeb : ils
+  contiennent des adresses IP. Tous les champs du formulaire sont validés. Le chemin des logs n'est
   pas modifiable depuis le formulaire : il vient du réglage `HTTPSTATS_LOG_PATH`.
 - **GeoIP** : la page réutilise les bases `country.mmdb` et `asn.mmdb` que BunkerWeb télécharge déjà (jobs
-  `mmdb-country` / `mmdb-asn`). Elle les lit en base de données. Aucune requête externe.
+  `mmdb-country` / `mmdb-asn`). Elle les lit en base de données. Aucune requête externe. Si elles
+  ne sont pas encore téléchargées, l'analyse se fait sans GeoIP.
 
 ## Installation
 
-Documentation officielle : https://docs.bunkerweb.io/latest/fr/plugins/#manuelle
+Dans l'environnement du **scheduler** :
 
-### Docker / autoconf / Swarm
-
-1. Copier le plugin dans le volume `/data/plugins` du **scheduler**, qui l'enregistre en base :
-
-   ```bash
-   docker cp httpstats bw-scheduler:/data/plugins/httpstats
-   docker exec -u 0 bw-scheduler chown -R 101:101 /data/plugins/httpstats
-   docker restart bw-scheduler
-   ```
-
-2. Monter le dossier des logs **au même chemin dans le scheduler et dans l'UI**, par exemple
-   `/var/log/bunkerweb`. Le plugin ne fait que lire les logs : la lecture seule suffit, la lecture-écriture
-   fonctionne aussi. Un volume pour conserver l'historique des rapports est facultatif :
-
-   ```yaml
-     bw-scheduler:
-       volumes:
-         - /chemin/hote/des/logs:/var/log/bunkerweb:ro
-     bw-ui:
-       volumes:
-         - /chemin/hote/des/logs:/var/log/bunkerweb:ro      # même chemin que dans le scheduler
-         - bw-httpstats:/var/tmp/bunkerweb/httpstats        # historique des rapports (facultatif)
-   volumes:
-     bw-httpstats:
-   ```
-
-   Les fichiers doivent être lisibles par l'utilisateur de l'UI (UID 101) :
-
-   ```bash
-   docker exec bw-ui ls -l /var/log/bunkerweb
-   ```
-
-3. Réglages, dans l'environnement du **scheduler** (ou dans *Paramètres globaux → HTTP Stats* de l'UI) :
-
-   ```yaml
-       - USE_HTTPSTATS=yes
-       - HTTPSTATS_LOG_PATH=/var/log/bunkerweb
-       - HTTPSTATS_LOG_PATTERN=access.log*
-   ```
-
-   > **Important : le chemin des logs doit être identique dans le scheduler et dans l'UI**, et
-   > `HTTPSTATS_LOG_PATH` doit contenir ce chemin. En syntaxe liste (`- CLE=valeur`), n'entourez pas la
-   > valeur de guillemets : ils feraient partie du chemin.
-
-4. Redémarrer l'UI (`docker restart bw-ui`), puis ouvrir **Plugins → HTTP Stats**. À côté du chemin des logs,
-   la page doit afficher le badge **trouvé**.
-
-### Mise à jour du plugin
-
-Ne copiez pas une nouvelle version par-dessus l'ancienne : des fichiers obsolètes resteraient en place.
-
-```bash
-docker exec -u 0 bw-scheduler rm -rf /data/plugins/httpstats
-docker cp httpstats bw-scheduler:/data/plugins/httpstats
-docker exec -u 0 bw-scheduler chown -R 101:101 /data/plugins/httpstats
-docker restart bw-scheduler
-docker restart bw-ui
+```yaml
+EXTERNAL_PLUGIN_URLS: "https://github.com/guedz/bunkerweb-httpstats/releases/download/v1.0.1/httpstats.zip"
+USE_HTTPSTATS: "yes"
 ```
 
-L'UI ne lit pas `/data/plugins`. Elle garde sa propre copie dans `/etc/bunkerweb/plugins/httpstats`, recréée
-depuis la base au démarrage. Pour vérifier qu'elle a bien la nouvelle version :
+Dans celui de l'**UI** (Docker), pour conserver les rapports dans son volume `/data` :
 
-```bash
-docker exec bw-ui ls -R /etc/bunkerweb/plugins/httpstats
+```yaml
+HTTPSTATS_WORK_DIR: "/data/httpstats"
 ```
 
-### Linux (paquets)
+Redémarrer le scheduler, puis l'UI. La page est dans **Plugins → HTTP Stats**.
+
+> **L'UI doit voir les fichiers de logs d'accès.** Les fichiers compose de base de BunkerWeb n'en créent pas.
+> La configuration pour chaque déploiement (Docker avec ou sans syslog, tout-en-un, Linux) et un exemple complet
+> avec syslog sont dans le [guide de déploiement](https://github.com/guedz/bunkerweb-httpstats/blob/main/docs/deploiement.md).
+
+### Installation manuelle
+
+Voir la [documentation BunkerWeb](https://docs.bunkerweb.io/latest/fr/plugins/#manuelle). Sous Docker, depuis le
+dossier du fichier compose :
 
 ```bash
-sudo cp -r httpstats /etc/bunkerweb/plugins/
-sudo chown -R nginx:nginx /etc/bunkerweb/plugins/httpstats
-sudo systemctl restart bunkerweb-scheduler bunkerweb-ui
+docker compose cp httpstats bw-scheduler:/data/plugins/httpstats
+docker compose exec -u 0 bw-scheduler chown -R 101:101 /data/plugins/httpstats
+docker compose restart bw-scheduler bw-ui
 ```
 
-L'utilisateur du service `bunkerweb-ui` doit pouvoir lire les fichiers de logs. Ici, UI et scheduler sont sur
-la même machine : `HTTPSTATS_LOG_PATH` contient le chemin local des logs.
+### Mise à jour
 
-### Par URL (EXTERNAL_PLUGIN_URLS)
-
-Ajoutez l'URL du fichier `httpstats.zip` de la release voulue à `EXTERNAL_PLUGIN_URLS`, dans l'environnement du
-scheduler (plusieurs URL possibles, séparées par des espaces), puis redémarrez le scheduler et l'UI.
+- **Par URL** : changer le numéro de version dans l'URL, puis recréer le scheduler et redémarrer l'UI.
+- **Manuelle** : supprimer `/data/plugins/httpstats` dans le scheduler avant de copier la nouvelle version.
+- **Passer d'une copie manuelle à l'URL** : supprimer d'abord `/data/plugins/httpstats` dans le scheduler, puis
+  redémarrer le scheduler et l'UI. Sinon, BunkerWeb garde l'ancienne version.
 
 ## Réglages
 
 | Réglage | Défaut | Rôle |
 |---|---|---|
 | `USE_HTTPSTATS` | `no` | Affiche la page du plugin. Il faut aussi que `USE_METRICS` ne soit pas à `no` : BunkerWeb masque les pages plugin dans ce cas. |
-| `HTTPSTATS_LOG_PATH` | `/var/log/bunkerweb` | Dossier(s) ou fichier(s) de logs, séparés par des espaces. **Chemin identique dans le scheduler et dans l'UI.** |
-| `HTTPSTATS_LOG_PATTERN` | `access.log*` | Motif par défaut des fichiers (modifiable à chaque analyse). Les `.gz` sont lus. |
+| `HTTPSTATS_LOG_PATH` | `/var/log/bunkerweb` | Dossier(s) ou fichier(s) de logs, séparés par des espaces, **tels que vus par l'UI**. |
+| `HTTPSTATS_LOG_PATTERN` | `access.log* bunkerweb_access.log*` | Motif(s) par défaut des fichiers, séparés par des espaces (modifiables à chaque analyse). Les `.gz` sont lus. |
 | `HTTPSTATS_KEEP_REPORTS` | `30` | Rapports conservés dans l'historique. |
 | `HTTPSTATS_MAX_RUNNING` | `1` | Analyses simultanées maximum. Chaque analyse occupe un cœur CPU et de la mémoire pendant son exécution. |
+
+Variable d'environnement de l'**UI** (ce n'est pas un réglage BunkerWeb) : `HTTPSTATS_WORK_DIR`, dossier des
+rapports, par défaut `/var/tmp/bunkerweb/httpstats`.
 
 Mode débit avec « Simuler la configuration BunkerWeb » :
 - **Un seul service sélectionné** : ses variables `<service>_BAD_BEHAVIOR_*`, `LIMIT_REQ_URL/RATE[_n]` et
@@ -172,5 +129,5 @@ Dans les deux cas, chaque champ rempli dans le formulaire remplace la valeur cor
 ## Limites connues
 
 - Les suggestions du mode débit sont des repères statistiques : vérifiez les IP listées avant d'appliquer.
-- Sans volume monté sur `/var/tmp/bunkerweb/httpstats`, l'historique disparaît quand le conteneur UI est recréé.
+- Sans `HTTPSTATS_WORK_DIR` dans un volume, l'historique disparaît quand le conteneur UI est recréé.
 - Avec plusieurs conteneurs UI (réplicas), chaque conteneur a son propre historique.

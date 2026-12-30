@@ -2,7 +2,7 @@
   "id": "httpstats",
   "name": "HTTP Stats",
   "description": "Statistiques des erreurs HTTP 4xx/5xx et des débits par IP depuis les logs d'accès, rapports HTML/CSV à la demande depuis l'interface web (calibrage Bad Behavior / Limit Requests inclus).",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "stream": "no",
   "settings": {
     "USE_HTTPSTATS": {
@@ -25,11 +25,11 @@
     },
     "HTTPSTATS_LOG_PATTERN": {
       "context": "global",
-      "default": "access.log*",
-      "help": "Motif par défaut des fichiers à lire dans les dossiers (ex : access.log*, *.log*). Modifiable à chaque analyse.",
+      "default": "access.log* bunkerweb_access.log*",
+      "help": "Motif(s) par défaut des fichiers à lire dans les dossiers, séparés par des espaces (ex : access.log* waf.log*). Modifiable à chaque analyse.",
       "id": "httpstats-log-pattern",
       "label": "Motif des fichiers de logs",
-      "regex": "^[^/\\s]+$",
+      "regex": "^[^/\\s]+( +[^/\\s]+)*$",
       "type": "text"
     },
     "HTTPSTATS_KEEP_REPORTS": {

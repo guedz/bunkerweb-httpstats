@@ -26,6 +26,9 @@
   </form>
 {% endmacro %}
 
+{% if d.restricted %}
+<div class="alert alert-warning">{{ t.restricted }}</div>
+{% else %}
 <div class="container-fluid p-0" id="httpstats">
   {% if d.error %}<div class="alert alert-danger">{{ d.error }}</div>{% endif %}
 
@@ -124,11 +127,13 @@
           <h6 class="text-muted text-uppercase small">{{ t.logs_period }}</h6>
           <div class="small mb-2">{{ t.logs }}
             {% for p in d.log_paths %}<code>{{ p.path }}</code>
-              {% if p.exists %}<span class="badge bg-success">{{ t.found }}</span>{% else %}<span class="badge bg-danger">{{ t.not_found }}</span>{% endif %}
+              {% if p.exists and p.files %}<span class="badge bg-success">{{ (t.n_files or '').replace('{n}', p.files | string) }}</span>
+              {% elif p.exists %}<span class="badge bg-warning">{{ (t.no_match or '').replace('{pattern}', d.pattern) }}</span>
+              {% else %}<span class="badge bg-danger">{{ t.not_found }}</span>{% endif %}
             {% endfor %}
             <span class="text-muted">{{ t.setting }}</span></div>
           <div class="row g-2 mb-2">
-            <div class="col-sm-8">{{ text('pattern', t.pattern, 'access.log*', t.pattern_help) }}</div>
+            <div class="col-sm-8">{{ text('pattern', t.pattern, 'access.log* bunkerweb_access.log*', t.pattern_help) }}</div>
             <div class="col-sm-4 pt-sm-4">{{ check('recursive', t.recursive, '-r') }}</div>
           </div>
           <label class="form-label mb-1">{{ t.period }}</label>
@@ -319,3 +324,4 @@
   }
 })();
 </script>
+{% endif %}

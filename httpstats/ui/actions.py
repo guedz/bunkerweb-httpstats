@@ -27,6 +27,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 PLUGIN_ID = "httpstats"
+DEFAULT_PATTERN = "access.log* bunkerweb_access.log*"   # paquets Linux et tout-en-un ; syslog officiel
 LOGGER = getLogger("UI.HTTPSTATS")
 UI_DIR = Path(__file__).resolve().parent
 WORK = Path(os.getenv("HTTPSTATS_WORK_DIR", "/var/tmp/bunkerweb/httpstats"))
@@ -60,7 +61,7 @@ CHOICES = {
 PATTERNS = {
     "last": r"\d{1,5}[mhdwMy]", "date": r"\d{4}(-\d{2}(-\d{2})?)?",
     "since": r"\d{4}-\d{2}-\d{2}([ T]\d{2}:\d{2}(:\d{2})?)?", "until": r"\d{4}-\d{2}-\d{2}([ T]\d{2}:\d{2}(:\d{2})?)?",
-    "pattern": r"[^/\\\s]{1,100}", "host": r".{1,200}", "status": r"[0-9xX,\- ]{1,100}",
+    "pattern": r"[^/\\\s]{1,100}( +[^/\\\s]{1,100}){0,9}", "host": r".{1,200}", "status": r"[0-9xX,\- ]{1,100}",
     "bb_codes": r"\d{3}([ ,]+\d{3})*", "bb_count_time": r"\d{1,8}[smhd]?", "bb_ban_time": r"\d{1,9}[smhd]?",
     "limit_rate": r"\d{1,6}r/[smhd]", "bb_windows": r"\d{1,6}([ ,]+\d{1,6})*", "target_pct": r"\d{1,3}(\.\d{1,3})?",
 }
@@ -156,7 +157,7 @@ def build_argv(form: dict, cfg: dict, run_dir: Path, action: str):
         _check(form, key)
     notes = []
     argv = [*(cfg.get("HTTPSTATS_LOG_PATH") or "/var/log/bunkerweb").split()]
-    argv += ["--pattern", form["pattern"] or cfg.get("HTTPSTATS_LOG_PATTERN") or "access.log*", "-v",
+    argv += ["--pattern", form["pattern"] or cfg.get("HTTPSTATS_LOG_PATTERN") or DEFAULT_PATTERN, "-v",
              "--lang", _engine_lang()]
     if form["recursive"]:
         argv.append("-r")
@@ -405,6 +406,25 @@ def _prune(keep: int) -> None:
         shutil.rmtree(RUNS / r["id"], ignore_errors=True)
 
 
+def _is_admin() -> bool:
+    """Même règle que la page des logs de BunkerWeb : les rapports contiennent des adresses IP."""
+    try:
+        from flask_login import current_user  # noqa: PLC0415
+        return bool(current_user.admin)
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _count_files(path: Path, pattern: str) -> int:
+    """Fichiers de logs que l'analyse trouvera (hors sous-dossiers)."""
+    try:
+        if path.is_dir():
+            return len({f for pat in pattern.split() for f in path.glob(pat) if f.is_file()})
+        return int(path.is_file())
+    except (OSError, ValueError):
+        return 0
+
+
 def _current_user() -> str:
     try:
         from flask_login import current_user  # noqa: PLC0415
@@ -432,6 +452,13 @@ def start_run(db, raw_form, action: str) -> str:
         (run_dir / "bw-config.env").write_text(bw_env, encoding="utf-8")
     if "--geoip" in argv:
         _prepare_geoip(db)
+        if not any(GEO.glob("*.mmdb")):   # bases pas encore téléchargées par BunkerWeb
+            if form["mode"] == "errors" and form["group_by"] in ("country", "asn"):
+                shutil.rmtree(run_dir, ignore_errors=True)
+                raise ValueError(_t("err_geoip"))
+            i = argv.index("--geoip")
+            del argv[i:i + 3]             # --geoip --geoip-dir <dossier>
+            notes.append(_t("note_no_geoip"))
     display = ["bw_http_errors.py"] + [a.replace(str(run_dir) + os.sep, "").replace(str(GEO), "geoip") for a in argv]
     _write_json(run_dir / "run.json", {
         "id": rid, "created": f"{datetime.now():%Y-%m-%d %H:%M:%S}", "user": _current_user(), "action": action,
@@ -488,13 +515,16 @@ def run_detail(rid: str) -> dict:
 
 # ----------------------------------------------------------------------------- points d'entrée UI
 def pre_render(**kwargs):
+    if not _is_admin():
+        return {"restricted": True, "t": _texts(_lang())}
     try:
         db = kwargs["db"]
         args = kwargs.get("args") or {}
         cfg = db.get_config() or {}
         log_paths = (cfg.get("HTTPSTATS_LOG_PATH") or "/var/log/bunkerweb").split()
 
-        form = dict(DEFAULTS, pattern=cfg.get("HTTPSTATS_LOG_PATTERN") or "access.log*")
+        pattern = cfg.get("HTTPSTATS_LOG_PATTERN") or DEFAULT_PATTERN
+        form = dict(DEFAULTS, pattern=pattern)
         form.update(_read_json(LAST_FORM, {}) or {})
         src = args.get("from", "")
         if RUN_ID.match(src) and (RUNS / src / "run.json").is_file():
@@ -506,7 +536,9 @@ def pre_render(**kwargs):
         return {
             "form": form,
             "services": sorted(set(str(cfg.get("SERVER_NAME") or "").split())),
-            "log_paths": [{"path": p, "exists": Path(p).exists()} for p in log_paths],
+            "log_paths": [{"path": p, "exists": Path(p).exists(), "files": _count_files(Path(p), pattern)}
+                          for p in log_paths],
+            "pattern": pattern,
             "work_dir": str(WORK),
             "runs": runs,
             "running": sum(1 for r in runs if r["state"] in ("running", "queued")),

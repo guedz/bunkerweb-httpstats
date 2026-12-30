@@ -25,11 +25,10 @@
  "mode_rate": "Req/s rate · Bad Behavior · Limit",
  "logs_period": "Logs and period",
  "logs": "Logs:",
- "found": "found",
  "not_found": "not found from the UI",
  "setting": "(HTTPSTATS_LOG_PATH setting)",
- "pattern": "File pattern",
- "pattern_help": "--pattern; .gz files are read automatically",
+ "pattern": "File pattern(s)",
+ "pattern_help": "--pattern; separated by spaces, .gz files are read automatically",
  "recursive": "Subfolders",
  "period": "Period",
  "rt_last": "Rolling",
@@ -151,5 +150,10 @@
  "run_now": "now",
  "run_by": "by {v}",
  "run_all_services": "all services",
- "run_section": "section per service"
+ "run_section": "section per service",
+ "n_files": "{n} file(s) found",
+ "no_match": "no \"{pattern}\" file",
+ "restricted": "Reports contain IP addresses: this page is restricted to administrators.",
+ "err_geoip": "GeoIP databases not available yet: BunkerWeb downloads them after it starts, try again in a few minutes",
+ "note_no_geoip": "Analysis without GeoIP: databases not downloaded by BunkerWeb yet"
 }
