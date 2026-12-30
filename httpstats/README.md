@@ -1,89 +1,54 @@
-# Plugin BunkerWeb « HTTP Stats » (httpstats)
+# HTTP Stats, a BunkerWeb plugin
 
-Interface web du script `bw_http_errors.py` dans BunkerWeb : **Plugins → HTTP Stats** (`/plugins/httpstats`).
-Elle permet de faire depuis l'UI tout ce que fait le script en ligne de commande. Les résultats sont affichés
-dans la page et restent exportables.
+English · [Français](https://github.com/guedz/bunkerweb-httpstats/blob/main/README.fr.md)
 
-- **Mode erreurs 4xx/5xx**
-  - Regroupements : par IP, code HTTP, pays, opérateur (ASN) ou service.
-  - Découpages : par heure, jour, semaine ou mois.
-  - Filtres : codes (exclusion possible, ex. `-499`), services (jokers), regex de service, IP/réseaux exclus.
-  - Options : URLs les plus en erreur, une section par service.
-- **Mode débit**
-  - Débit req/s par IP.
-  - Simulation Bad Behavior / Limit Requests, avec la configuration BunkerWeb du service ou des valeurs saisies.
-  - Matrice THRESHOLD × COUNT_TIME et suggestions.
-- **Période** : glissante (`7d`, `1M`…), calendaire (mois de novembre, semaine précédente…) ou plage de dates.
-- **Exports** (téléchargeables) : rapport HTML complet (affiché dans la page ou dans un onglet), CSV complet,
-  CSV des seuils (mode débit), sortie texte ou JSON, journal d'exécution.
-- **Historique** des rapports : affichage, « Reprendre ces paramètres », suppression. La commande
-  `bw_http_errors.py` équivalente est affichée pour chaque rapport.
+HTTP Stats adds a page to the BunkerWeb web interface (**Plugins → HTTP Stats**) that analyses the access logs on
+demand. Results are displayed in the page and can be exported.
 
-Exemples de correspondance entre la ligne de commande et le formulaire :
+- **4xx/5xx errors mode**
+  - Group by IP, HTTP code, country, provider (ASN) or service.
+  - Split by hour, day, week or month.
+  - Filter by code (exclusions allowed, e.g. `-499`), service (wildcards), service regex, excluded IPs/networks.
+  - Optionally show the URLs with the most errors, and one section per service.
+- **Rate mode**
+  - Requests per second for each IP.
+  - Bad Behavior / Limit Requests simulation, with the service's BunkerWeb configuration or custom values.
+  - THRESHOLD × COUNT_TIME matrix and suggestions.
+- **Period**: rolling (`7d`, `1M`…), calendar (November, previous week…) or date range.
+- **Exports**: full HTML report (shown in the page or in a tab), full CSV, thresholds CSV (rate mode), text or JSON
+  output, execution log.
+- **History** of reports: display, "Reuse these settings", deletion. The equivalent `bw_http_errors.py` command is shown
+  for each report.
 
-| Ligne de commande | Dans le formulaire |
-|---|---|
-| `--mode errors --last 7d --geoip --by-service` | Erreurs · Glissante `7d` · *Une section par service* |
-| `--mode rate --last 30d -s www.example.com --rate-sort uri --top 30` | Débit · Glissante `30d` · Services `www.example.com` · Trier par *Charge vs limite* · Lignes 30 |
-
-## Langues
-
-La page et les rapports s'affichent en **français** ou en **anglais**, selon la langue choisie par
-l'utilisateur dans BunkerWeb (profil). Les autres langues affichent l'anglais.
-
-Pour ajouter une langue à la page : copier `ui/locales/en.json` en `ui/locales/<code>.json` (ex. `de.json`)
-et traduire les valeurs. Les clés manquantes restent en anglais. Le rapport HTML, lui, reste en anglais
-pour ces langues.
-
-En ligne de commande, `bw_http_errors.py --lang en` produit le rapport HTML en anglais (défaut : `fr`).
-
-## Fonctionnement
-
-```
-navigateur ──POST──▶ UI BunkerWeb (actions.py) ──lance──▶ httpstats_runner.py (processus détaché)
-                                                          └─ httpstats_engine.py (= bw_http_errors.py)
-                                                             lit les logs, écrit report.html / .csv / sortie
-page /plugins/httpstats ◀── lit l'état et les fichiers dans HTTPSTATS_WORK_DIR (conteneur UI)
-```
-
-- **L'analyse tourne dans le conteneur de l'interface web.** C'est donc lui qui doit voir les logs.
-  - Le scheduler n'intervient pas : il enregistre seulement le plugin en base, comme pour tout plugin.
-  - Il n'y a pas de job planifié.
-- La page se rafraîchit toute seule pendant l'analyse, qui peut être annulée. La durée dépend du volume de logs :
-  - mode erreurs : environ 100 000 à 160 000 lignes par seconde ;
-  - mode débit : environ deux fois plus lent (simulation Bad Behavior / Limit).
-- La page et les rapports sont réservés aux **administrateurs** de l'UI, comme la page des logs de BunkerWeb : ils
-  contiennent des adresses IP. Tous les champs du formulaire sont validés. Le chemin des logs n'est
-  pas modifiable depuis le formulaire : il vient du réglage `HTTPSTATS_LOG_PATH`.
-- **GeoIP** : la page réutilise les bases `country.mmdb` et `asn.mmdb` que BunkerWeb télécharge déjà (jobs
-  `mmdb-country` / `mmdb-asn`). Elle les lit en base de données. Aucune requête externe. Si elles
-  ne sont pas encore téléchargées, l'analyse se fait sans GeoIP.
+> This project is shared as is. It does what I need, and I do not plan to turn it into a bigger project, so I am not
+> looking for feature requests. If you find a bug, open an issue and I will have a look when I can. If you need
+> something different, feel free to fork it (AGPLv3).
 
 ## Installation
 
-Dans l'environnement du **scheduler** :
+In the **scheduler** environment:
 
 ```yaml
-EXTERNAL_PLUGIN_URLS: "https://github.com/guedz/bunkerweb-httpstats/releases/download/v1.0.1/httpstats.zip"
+EXTERNAL_PLUGIN_URLS: "https://github.com/guedz/bunkerweb-httpstats/releases/download/v1.0.2/httpstats.zip"
 USE_HTTPSTATS: "yes"
 ```
 
-Dans celui de l'**UI** (Docker), pour conserver les rapports dans son volume `/data` :
+In the **web UI** environment (Docker), to keep the reports in its `/data` volume:
 
 ```yaml
 HTTPSTATS_WORK_DIR: "/data/httpstats"
 ```
 
-Redémarrer le scheduler, puis l'UI. La page est dans **Plugins → HTTP Stats**.
+Restart the scheduler, then the web UI. The page is under **Plugins → HTTP Stats**.
 
-> **L'UI doit voir les fichiers de logs d'accès.** Les fichiers compose de base de BunkerWeb n'en créent pas.
-> La configuration pour chaque déploiement (Docker avec ou sans syslog, tout-en-un, Linux) et un exemple complet
-> avec syslog sont dans le [guide de déploiement](https://github.com/guedz/bunkerweb-httpstats/blob/main/docs/deploiement.md).
+> **The web UI must be able to read the access log files.** BunkerWeb's basic compose files do not create any.
+> The [deployment guide](https://github.com/guedz/bunkerweb-httpstats/blob/main/docs/deployment.md) gives the configuration for each setup (Docker with or
+> without syslog, all-in-one, Linux) and a complete example with syslog.
 
-### Installation manuelle
+### Manual installation
 
-Voir la [documentation BunkerWeb](https://docs.bunkerweb.io/latest/fr/plugins/#manuelle). Sous Docker, depuis le
-dossier du fichier compose :
+See the [BunkerWeb documentation](https://docs.bunkerweb.io/latest/plugins/). With Docker, from the directory of the
+compose file:
 
 ```bash
 docker compose cp httpstats bw-scheduler:/data/plugins/httpstats
@@ -91,43 +56,74 @@ docker compose exec -u 0 bw-scheduler chown -R 101:101 /data/plugins/httpstats
 docker compose restart bw-scheduler bw-ui
 ```
 
-### Mise à jour
+### Updating
 
-- **Par URL** : changer le numéro de version dans l'URL, puis recréer le scheduler et redémarrer l'UI.
-- **Manuelle** : supprimer `/data/plugins/httpstats` dans le scheduler avant de copier la nouvelle version.
-- **Passer d'une copie manuelle à l'URL** : supprimer d'abord `/data/plugins/httpstats` dans le scheduler, puis
-  redémarrer le scheduler et l'UI. Sinon, BunkerWeb garde l'ancienne version.
+- **By URL**: change the version number in the URL, then recreate the scheduler and restart the web UI.
+- **Manually**: delete `/data/plugins/httpstats` in the scheduler before copying the new version.
+- **Switching from a manual copy to the URL**: first delete `/data/plugins/httpstats` in the scheduler, then restart the
+  scheduler and the web UI. Otherwise BunkerWeb keeps the old version.
 
-## Réglages
+## Settings
 
-| Réglage | Défaut | Rôle |
+| Setting | Default | Role |
 |---|---|---|
-| `USE_HTTPSTATS` | `no` | Affiche la page du plugin. Il faut aussi que `USE_METRICS` ne soit pas à `no` : BunkerWeb masque les pages plugin dans ce cas. |
-| `HTTPSTATS_LOG_PATH` | `/var/log/bunkerweb` | Dossier(s) ou fichier(s) de logs, séparés par des espaces, **tels que vus par l'UI**. |
-| `HTTPSTATS_LOG_PATTERN` | `access.log* bunkerweb_access.log*` | Motif(s) par défaut des fichiers, séparés par des espaces (modifiables à chaque analyse). Les `.gz` sont lus. |
-| `HTTPSTATS_KEEP_REPORTS` | `30` | Rapports conservés dans l'historique. |
-| `HTTPSTATS_MAX_RUNNING` | `1` | Analyses simultanées maximum. Chaque analyse occupe un cœur CPU et de la mémoire pendant son exécution. |
+| `USE_HTTPSTATS` | `no` | Shows the plugin page. `USE_METRICS` must not be `no` either: BunkerWeb hides plugin pages in that case. |
+| `HTTPSTATS_LOG_PATH` | `/var/log/bunkerweb` | Log directories or files, separated by spaces, **as seen by the web UI**. |
+| `HTTPSTATS_LOG_PATTERN` | `access.log* bunkerweb_access.log*` | Default file pattern(s), separated by spaces (can be changed for each analysis). `.gz` files are read. |
+| `HTTPSTATS_KEEP_REPORTS` | `30` | Reports kept in the history. |
+| `HTTPSTATS_MAX_RUNNING` | `1` | Maximum simultaneous analyses. Each one uses a CPU core and some memory while it runs. |
 
-Variable d'environnement de l'**UI** (ce n'est pas un réglage BunkerWeb) : `HTTPSTATS_WORK_DIR`, dossier des
-rapports, par défaut `/var/tmp/bunkerweb/httpstats`.
+Environment variable of the **web UI** (not a BunkerWeb setting): `HTTPSTATS_WORK_DIR`, the report directory,
+`/var/tmp/bunkerweb/httpstats` by default.
 
-Mode débit avec « Simuler la configuration BunkerWeb » :
-- **Un seul service sélectionné** : ses variables `<service>_BAD_BEHAVIOR_*`, `LIMIT_REQ_URL/RATE[_n]` et
-  `WHITELIST_IP[_n]` sont utilisées.
-- **Aucun service, plusieurs services ou un joker** : les valeurs globales sont utilisées.
+Rate mode with "Simulate the BunkerWeb configuration":
+- **A single service selected**: its own `<service>_BAD_BEHAVIOR_*`, `LIMIT_REQ_URL/RATE[_n]` and `WHITELIST_IP[_n]`
+  variables are used.
+- **No service, several services or a wildcard**: the global values are used.
 
-Dans les deux cas, chaque champ rempli dans le formulaire remplace la valeur correspondante.
+In both cases, each field filled in the form overrides the matching value.
 
-## Mise à jour du moteur
+## How it works
 
-`ui/httpstats_engine.py` est une copie de `bw_http_errors.py`. Après une modification du script :
-
-```bash
-./build-plugin.sh      # recopie le moteur et refait httpstats.zip
+```
+browser ──POST──▶ BunkerWeb UI (actions.py) ──starts──▶ httpstats_runner.py (detached process)
+                                                        └─ httpstats_engine.py (= bw_http_errors.py)
+                                                           reads the logs, writes report.html / .csv / output
+/plugins/httpstats page ◀── reads the state and files in HTTPSTATS_WORK_DIR (web UI container)
 ```
 
-## Limites connues
+- **The analysis runs in the web UI container**, only when requested. There is no scheduled job, and nothing runs on the
+  request path. The scheduler only installs the plugin and passes on the settings.
+- The page refreshes itself during the analysis, which can be cancelled. Duration depends on the log volume: about
+  100,000 to 160,000 lines per second in errors mode, about half that in rate mode.
+- The page and its reports are restricted to web UI **administrators**, like BunkerWeb's logs page: they contain IP
+  addresses. The log path cannot be changed from the form.
+- **GeoIP** uses the `country.mmdb` and `asn.mmdb` databases that BunkerWeb already downloads. No external request. If
+  they are not downloaded yet, the analysis runs without GeoIP.
 
-- Les suggestions du mode débit sont des repères statistiques : vérifiez les IP listées avant d'appliquer.
-- Sans `HTTPSTATS_WORK_DIR` dans un volume, l'historique disparaît quand le conteneur UI est recréé.
-- Avec plusieurs conteneurs UI (réplicas), chaque conteneur a son propre historique.
+## Languages
+
+The page, reports and exports are in **English** or **French**, following the user's language in BunkerWeb. Other
+languages fall back to English.
+
+To add a language to the page, copy `ui/locales/en.json` to `ui/locales/<code>.json` (e.g. `de.json`) and translate the
+values. Missing keys stay in English. Reports and exports remain in English for these languages.
+
+## Command line
+
+The analysis script can also be used on its own, without BunkerWeb. Its `--help` is in French; use `--lang en` to get
+reports, exports and messages in English:
+
+```bash
+./bw_http_errors.py /var/log/bunkerweb --mode errors --last 7d --by-service --html report.html --lang en
+```
+
+`httpstats/ui/httpstats_engine.py` is a copy of this script. After changing the script, run `./build-plugin.sh` to
+update the copy and rebuild `httpstats.zip`.
+
+## Known limitations
+
+- Rate mode suggestions are statistical hints: check the listed IPs before applying them.
+- Without `HTTPSTATS_WORK_DIR` in a volume, the history is lost when the web UI container is recreated.
+- With several web UI containers (replicas), each one has its own history.
+- Tested with BunkerWeb 1.6.19 on Docker and with the all-in-one image. Linux packages have not been tested.

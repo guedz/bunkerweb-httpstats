@@ -1,6 +1,6 @@
-# Exemple : BunkerWeb + UI + syslog-ng + plugin HTTP Stats
-# Base : compose de la documentation officielle (Web UI, BunkerWeb 1.6.19). Les ajouts sont signalés par « HTTP Stats ».
-# Changez tous les mots de passe avant utilisation.
+# Example: BunkerWeb + web UI + syslog-ng + HTTP Stats plugin
+# Based on the compose file from the official documentation (Web UI, BunkerWeb 1.6.19). Additions are marked "HTTP Stats".
+# Change every password before using it.
 x-service-env: &service-env
   # We anchor the environment variables to avoid duplication
   DATABASE_URI: "mariadb+pymysql://bunkerweb:changeme@bw-db:3306/db" # Remember to set a stronger password for the database
@@ -37,7 +37,7 @@ services:
       ERROR_LOG_1: "syslog:server=bw-syslog:514,tag=bunkerweb"
       DISABLE_DEFAULT_SERVER: "yes"
       # --- HTTP Stats
-      EXTERNAL_PLUGIN_URLS: "https://github.com/guedz/bunkerweb-httpstats/releases/download/v1.0.1/httpstats.zip"
+      EXTERNAL_PLUGIN_URLS: "https://github.com/guedz/bunkerweb-httpstats/releases/download/v1.0.2/httpstats.zip"
       USE_HTTPSTATS: "yes"
       # ---
       www.example.com_USE_TEMPLATE: "ui"

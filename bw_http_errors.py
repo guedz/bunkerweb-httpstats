@@ -239,6 +239,146 @@ I18N_EN = {
         "403/444, requests already limited -> 429).",
     "BunkerWeb — débit par IP et calibrage Bad Behavior / Limit":
         "BunkerWeb — rate per IP and Bad Behavior / Limit tuning",
+    # sortie texte, exports, messages
+    '(tous)': '(all)',
+    "date invalide '{s}' (ex : 2026-12-01, 2026-12-01 08:00, 2026-12)":
+        "invalid date '{s}' (e.g. 2026-12-01, 2026-12-01 08:00, 2026-12)",
+    "durée invalide '{s}' (ex : 30m, 24h, 7d, 2w, 1M, 1y)":
+        "invalid duration '{s}' (e.g. 30m, 24h, 7d, 2w, 1M, 1y)",
+    "durée invalide '{s}' (ex : 60, 30s, 1m, 1h, 1d)":
+        "invalid duration '{s}' (e.g. 60, 30s, 1m, 1h, 1d)",
+    "taux invalide '{s}' (ex : 2r/s, 60r/m)": "invalid rate '{s}' (e.g. 2r/s, 60r/m)",
+    "statut invalide : '{part}'": "invalid status: '{part}'",
+    "--limit-rule attend REGEX=TAUX, reçu '{spec}'": "--limit-rule expects REGEX=RATE, got '{spec}'",
+    "regex LIMIT_REQ_URL invalide '{pattern}' : {e}": "invalid LIMIT_REQ_URL regex '{pattern}': {e}",
+    '[i] {n} fichier(s) ignoré(s) car hors plage':
+        '[i] {n} file(s) skipped (outside the time range)',
+    "[!] aucun fichier '{pattern}' dans {p}": "[!] no '{pattern}' file in {p}",
+    '[!] introuvable : {item}': '[!] not found: {item}',
+    "[!] impossible d'ouvrir {path} : {e}": '[!] cannot open {path}: {e}',
+    '[!] {path} : archive tronquée ou corrompue ({e}), lecture partielle':
+        '[!] {path}: truncated or corrupted archive ({e}), partially read',
+    '[!] base ignorée {f} : {e}': '[!] database ignored {f}: {e}',
+    '=== Erreurs HTTP [{codes}] par {group} — {range}':
+        '=== HTTP errors [{codes}] by {group} — {range}',
+    '    fichiers : {files}  |  lignes lues : {read}  |  reconnues : {parsed}  |  requêtes dans la plage : {req}':
+        '    files: {files}  |  lines read: {read}  |  recognised: {parsed}  |  requests in range: {req}',
+    'Aucune erreur trouvée sur la plage demandée.': 'No error found in the requested range.',
+    '--- {name} : {n} erreurs, {ips} IP distinctes': '--- {name}: {n} errors, {ips} distinct IPs',
+    'Opérateur (ASN)': 'Provider (ASN)',
+    '=== Répartition globale par code': '=== Overall breakdown by code',
+    '[i] export CSV : {path} ({n} lignes)': '[i] CSV export: {path} ({n} rows)',
+    '[i] export CSV : {path} (impact des seuils + suggestions)':
+        '[i] CSV export: {path} (threshold impact + suggestions)',
+    '[i] rapport HTML : {path}': '[i] HTML report: {path}',
+    '=== Débit par IP et simulation Bad Behavior / Limit — {range}':
+        '=== Rate per IP and Bad Behavior / Limit simulation — {range}',
+    '    fichiers : {files}  |  lignes lues : {read}  |  requêtes dans la plage : {req}  ({first} -> {last})':
+        '    files: {files}  |  lines read: {read}  |  requests in range: {req}  ({first} -> {last})',
+    '    Limit Requests : {rules}  |  horloge : {clock}':
+        '    Limit Requests: {rules}  |  clock: {clock}',
+    '    Liste blanche : {ips}': '    Whitelist: {ips}',
+    'Aucune requête sur la plage demandée.': 'No request in the requested range.',
+    'Charge%': 'Load%',
+    '429réel': '429real',
+    '--- Service : {svc} — {n} requêtes, {ips} IP': '--- Service: {svc} — {n} requests, {ips} IPs',
+    'pic : {n} req sur {url} ({at})': 'peak: {n} req on {url} ({at})',
+    "Légende : [WL] = IP en liste blanche (ignorée par Bad Behavior et Limit) ; p99/s = 99 % des secondes actives sous cette valeur ;\n          Pic règle = max de requêtes sur une même URI dans la fenêtre BunkerWeb de la règle (r/s : seconde courante + précédente) ; Charge% = pic / limite ;\n          429sim = refus simulés ; 429réel = 429 présents dans les logs ; BBmax = max de codes 'bad behavior' en {sec}s ; bans = bans simulés.":
+        "Legend: [WL] = whitelisted IP (ignored by Bad Behavior and Limit); p99/s = 99% of active seconds are below this value;\n        Rule peak = max requests on a single URI within the rule's BunkerWeb window (r/s: current + previous second); Load% = peak / limit;\n        429sim = simulated rejections; 429real = 429s found in the logs; BBmax = max 'bad behavior' codes in {sec}s; bans = simulated bans.",
+    '=== Impact de BAD_BEHAVIOR_THRESHOLD (COUNT_TIME={sec}s) — {n} couples service/IP hors liste blanche':
+        '=== Impact of BAD_BEHAVIOR_THRESHOLD (COUNT_TIME={sec}s) — {n} service/IP pairs outside the whitelist',
+    'Seuil': 'Thresh',
+    'IP bannies': 'banned IPs',
+    'publiques': 'public',
+    'privées': 'private',
+    'Taux': 'Rate',
+    'IP limitées': 'limited IPs',
+    '=== Impact de {var} (LIMIT_REQ_URL = {url}, configuré {rate}, pic observé {peak})':
+        '=== Impact of {var} (LIMIT_REQ_URL = {url}, configured {rate}, observed peak {peak})',
+    '=== Bad Behavior : IP publiques bannies selon THRESHOLD (colonnes) et COUNT_TIME (lignes)':
+        '=== Bad Behavior: public IPs banned by THRESHOLD (columns) and COUNT_TIME (rows)',
+    'seuil suggéré': 'suggested threshold',
+    "    * = COUNT_TIME configuré. Une IP est bannie quand elle cumule THRESHOLD codes 'bad behavior' sur COUNT_TIME secondes glissantes.":
+        "    * = configured COUNT_TIME. An IP is banned once it accumulates THRESHOLD 'bad behavior' codes over COUNT_TIME sliding seconds.",
+    '=== Suggestions (au plus {pct} % des IP publiques hors liste blanche impactées)':
+        '=== Suggestions (at most {pct}% of public, non-whitelisted IPs affected)',
+    '    BAD_BEHAVIOR_THRESHOLD = {val}  (configuré : {cur})':
+        '    BAD_BEHAVIOR_THRESHOLD = {val}  (configured: {cur})',
+    '    {var} = {val}  (URL {url}, configuré : {cur})':
+        '    {var} = {val}  (URL {url}, configured: {cur})',
+    '    IP privées impactées, absentes de la liste blanche -> à ajouter à WHITELIST_IP :':
+        '    Affected private IPs missing from the whitelist -> add them to WHITELIST_IP:',
+    '    IP publiques encore bannies avec THRESHOLD={val} (à vérifier / whitelister si légitimes) :':
+        '    Public IPs still banned with THRESHOLD={val} (check them / whitelist if legitimate):',
+    'en': 'in',
+    '    IP publiques encore limitées avec {var}={val} (URL {url}) :':
+        '    Public IPs still limited with {var}={val} (URL {url}):',
+    'pic': 'peak',
+    '    NB : les logs reflètent la configuration actuelle (IP déjà bannies -> 403/444, requêtes déjà limitées -> 429).':
+        '    Note: logs reflect the current configuration (IPs already banned -> 403/444, requests already limited -> 429).',
+    "--geoip-city s'utilise avec --geoip-update": '--geoip-city must be used with --geoip-update',
+    "--until s'utilise avec --since": '--until must be used with --since',
+    "--date / --previous s'utilisent avec --period":
+        '--date / --previous must be used with --period',
+    'aucun fichier de log à analyser': 'no log file to analyse',
+    '--by-service et --group-by service ne se combinent pas':
+        '--by-service and --group-by service cannot be combined',
+    "--bw-config s'utilise avec --mode rate": '--bw-config must be used with --mode rate',
+    "--bucket n'est pas disponible en mode rate (utilisez --since/--until)":
+        '--bucket is not available in rate mode (use --since/--until)',
+    '--group-by country nécessite une base pays/ville':
+        '--group-by country requires a country/city database',
+    '--group-by asn nécessite une base ASN': '--group-by asn requires an ASN database',
+    "aucune base GeoIP trouvée : lancez d'abord '{prog} --geoip-update' (ou indiquez --geoip-dir)":
+        "no GeoIP database found: run '{prog} --geoip-update' first (or set --geoip-dir)",
+    '[i] {n} fichier(s) analysé(s) :': '[i] {n} file(s) analysed:',
+    'aucun fichier de log trouvé ({paths}, motif {pattern})':
+        'no log file found ({paths}, pattern {pattern})',
+    '[!] aucune ligne reconnue : vérifiez le format de log (LOG_FORMAT BunkerWeb).':
+        '[!] no line recognised: check the log format (BunkerWeb LOG_FORMAT).',
+}
+
+# Colonnes CSV / JSON en anglais
+COLS_EN = {
+    "periode": "period",
+    "pays": "country",
+    "pays_nom": "country_name",
+    "ville": "city",
+    "operateur": "provider",
+    "libelle": "label",
+    "erreurs": "errors",
+    "ips_distinctes": "distinct_ips",
+    "premiere": "first",
+    "derniere": "last",
+    "privee": "private",
+    "liste_blanche": "whitelisted",
+    "requetes": "requests",
+    "req_s_moyen": "req_s_avg",
+    "req_s_pic": "req_s_peak",
+    "req_s_pic_a": "req_s_peak_at",
+    "req_min_pic": "req_min_peak",
+    "lim_pic": "lim_peak",
+    "lim_regle": "lim_rule",
+    "lim_taux": "lim_rate",
+    "lim_a": "lim_at",
+    "uris_distinctes": "distinct_uris",
+    "bb_max_fenetre": "bb_max_window",
+    "bb_max_a": "bb_max_at",
+    "bb_bans_simules": "bb_simulated_bans",
+    "bb_premier_ban": "bb_first_ban",
+    "parametre": "parameter",
+    "valeur": "value",
+    "ips_impactees": "affected_ips",
+    "ips_publiques": "public_ips",
+    "ips_privees": "private_ips",
+    "configure": "configured",
+    "actuel": "current",
+    "pic_max": "peak_max",
+    "taux_erreur_%": "error_rate_%",
+    "%_requetes": "%_requests",
+    "lim_charge_%": "lim_load_%",
+    "429_simules": "429_simulated",
+    "429_reels": "429_real",
 }
 
 
@@ -252,6 +392,26 @@ def _t(text: str, **values) -> str:
     if LANG != "fr":
         text = I18N_EN.get(text, text)
     return text.format(**values) if values else text
+
+
+def _tkeys(obj):
+    """Traduit les noms de colonnes (français) d'une structure exportée en JSON."""
+    if LANG == "fr":
+        return obj
+    if isinstance(obj, dict):
+        return {_col(k): _tkeys(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_tkeys(v) for v in obj]
+    return obj
+
+
+def _col(name):
+    """Nom de colonne CSV / JSON dans la langue LANG."""
+    if LANG == "fr" or not isinstance(name, str):
+        return name
+    if name.startswith("pic_regle "):
+        return "rule_peak " + name[len("pic_regle "):]
+    return COLS_EN.get(name, name)
 
 # --------------------------------------------------------------------------- #
 # Parsing
@@ -320,12 +480,12 @@ def expand_inputs(inputs: list[str], pattern: str, recursive: bool) -> list[str]
             matched = sorted((f for f in found if f.is_file()),
                              key=lambda f: f.stat().st_mtime)
             if not matched:
-                print(f"[!] aucun fichier '{pattern}' dans {p}", file=sys.stderr)
+                print(_t("[!] aucun fichier '{pattern}' dans {p}", pattern=pattern, p=p), file=sys.stderr)
             files.extend(str(f) for f in matched)
         elif p.is_file():
             files.append(str(p))
         else:
-            print(f"[!] introuvable : {item}", file=sys.stderr)
+            print(_t("[!] introuvable : {item}", item=item), file=sys.stderr)
     # dédoublonnage en gardant l'ordre
     return list(dict.fromkeys(files))
 
@@ -383,7 +543,7 @@ def select_files(files: list[str], start, end, verbose: bool) -> list[str]:
         kept.append(f)
     if verbose:
         skipped = len(files) - len(kept) - len(undated)
-        print(f"[i] {skipped} fichier(s) ignoré(s) car hors plage", file=sys.stderr)
+        print(_t("[i] {n} fichier(s) ignoré(s) car hors plage", n=skipped), file=sys.stderr)
     return kept + undated
 
 
@@ -399,7 +559,7 @@ def parse_duration(s: str) -> timedelta:
     m = DURATION_RE.match(s.strip())
     if not m:
         raise argparse.ArgumentTypeError(
-            f"durée invalide '{s}' (ex : 30m, 24h, 7d, 2w, 1M, 1y)")
+            _t("durée invalide '{s}' (ex : 30m, 24h, 7d, 2w, 1M, 1y)", s=s))
     n, unit = int(m.group(1)), m.group(2)
     return {
         "m": timedelta(minutes=n),
@@ -419,7 +579,7 @@ def parse_datetime(s: str) -> datetime:
         except ValueError:
             continue
     raise argparse.ArgumentTypeError(
-        f"date invalide '{s}' (ex : 2026-12-01, 2026-12-01 08:00, 2026-12)")
+        _t("date invalide '{s}' (ex : 2026-12-01, 2026-12-01 08:00, 2026-12)", s=s))
 
 
 def period_bounds(period: str, ref: datetime) -> tuple[datetime, datetime]:
@@ -501,7 +661,7 @@ def build_status_filter(spec: str):
         elif re.fullmatch(r"\d{3}", part):
             codes.add(int(part))
         else:
-            raise argparse.ArgumentTypeError(f"statut invalide : '{part}'")
+            raise argparse.ArgumentTypeError(_t("statut invalide : '{part}'", part=part))
     return lambda s: s not in excluded and ((s // 100) in classes or s in codes)
 
 
@@ -746,7 +906,7 @@ class GeoIP:
                     db = open_mmdb(str(f))
                 except Exception as e:  # noqa: BLE001
                     if verbose:
-                        print(f"[!] base ignorée {f} : {e}", file=sys.stderr)
+                        print(_t("[!] base ignorée {f} : {e}", f=f, e=e), file=sys.stderr)
                     continue
                 t = db.database_type.lower()
                 if "asn" in t and self.asn is None:
@@ -870,7 +1030,7 @@ def make_key_func(group_by: str, geo: GeoIP | None):
     if group_by == "country":
         def k(ip, status, host):
             g = geo.lookup(ip)
-            return f"{g['cc'] or '??'} {g['country'] or 'Inconnu'}"
+            return f"{g['cc'] or '??'} {g['country'] or _t('Inconnu')}"
         return k
     if group_by == "asn":
         def k(ip, status, host):
@@ -899,7 +1059,7 @@ def analyse(args, geo):
         try:
             fh = open_log(path)
         except OSError as e:
-            print(f"[!] impossible d'ouvrir {path} : {e}", file=sys.stderr)
+            print(_t("[!] impossible d'ouvrir {path} : {e}", path=path, e=e), file=sys.stderr)
             continue
         try:
             with fh if fh is not sys.stdin else _nullctx(fh):
@@ -951,7 +1111,7 @@ def analyse(args, geo):
                         req = (m["request"] or "").split(" ")
                         e["paths"][req[1] if len(req) > 1 else req[0]] += 1
         except (EOFError, gzip.BadGzipFile) as e:
-            print(f"[!] {path} : archive tronquée ou corrompue ({e}), lecture partielle",
+            print(_t("[!] {path} : archive tronquée ou corrompue ({e}), lecture partielle", path=path, e=e),
                   file=sys.stderr)
 
     meta = {
@@ -966,7 +1126,7 @@ def analyse(args, geo):
     if geo is not None:
         meta["geoip_sources"] = geo.sources
     if lines_read and not lines_parsed:
-        print("[!] aucune ligne reconnue : vérifiez le format de log (LOG_FORMAT BunkerWeb).",
+        print(_t("[!] aucune ligne reconnue : vérifiez le format de log (LOG_FORMAT BunkerWeb)."),
               file=sys.stderr)
     return stats, requests_per_key, meta
 
@@ -1041,6 +1201,14 @@ def build_rows(stats, requests_per_key, meta, args, geo):
     return rows
 
 
+def _colon() -> str:
+    return " :" if LANG == "fr" else ":"
+
+
+def _cc() -> str:
+    return "Pays" if LANG == "fr" else "CC"      # colonne de 4 caractères
+
+
 def _codes_str(codes: dict) -> str:
     return " ".join(f"{k}:{v}" for k, v in codes.items())
 
@@ -1048,15 +1216,17 @@ def _codes_str(codes: dict) -> str:
 def print_table(rows, stats, meta, args, geo):
     out = sys.stdout
     gb = args.group_by
-    print(f"=== Erreurs HTTP [{meta['status_filter']}] par {GROUP_LABELS[gb]} — {meta['range']}", file=out)
-    print(f"    fichiers : {meta['files']}  |  lignes lues : {meta['lines_read']}  |  "
-          f"reconnues : {meta['lines_parsed']}  |  requêtes dans la plage : {meta['requests_in_range']}",
+    print(_t("=== Erreurs HTTP [{codes}] par {group} — {range}", codes=meta["status_filter"],
+             group=_t(GROUP_LABELS[gb]), range=meta["range"]), file=out)
+    print(_t("    fichiers : {files}  |  lignes lues : {read}  |  reconnues : {parsed}  |  "
+             "requêtes dans la plage : {req}", files=meta["files"], read=meta["lines_read"],
+             parsed=meta["lines_parsed"], req=meta["requests_in_range"]),
           file=out)
     if geo:
         for s in geo.sources:
-            print(f"    GeoIP : {s}", file=out)
+            print(f"    GeoIP{_colon()} {s}", file=out)
     if not rows:
-        print("\nAucune erreur trouvée sur la plage demandée.", file=out)
+        print("\n" + _t("Aucune erreur trouvée sur la plage demandée."), file=out)
         return
 
     show_rate = args.bucket == "none"
@@ -1068,24 +1238,24 @@ def print_table(rows, stats, meta, args, geo):
             b = stats[current]
             tot = sum(e["total"] for e in b.values())
             nips = len({ip for e in b.values() for ip in e["ips"]})
-            print(f"\n--- {current if current != 'total' else 'Total'} : "
-                  f"{tot} erreurs, {nips} IP distinctes", file=out)
+            print("\n" + _t("--- {name} : {n} erreurs, {ips} IP distinctes",
+                            name=current if current != "total" else "Total", n=tot, ips=nips), file=out)
             if gb == "ip":
                 hdr = f"{'IP':<39}"
                 if geo:
-                    hdr += f" {'Pays':<4} {'Opérateur':<28}"
-                hdr += f" {'Erreurs':>8} {'4xx':>7} {'5xx':>7}"
+                    hdr += f" {_cc():<4} {_t('Opérateur'):<28}"
+                hdr += f" {_t('Erreurs'):>8} {'4xx':>7} {'5xx':>7}"
                 if show_rate:
                     hdr += f" {'%err':>6}"
                 hdr += "  Codes"
             elif gb == "status":
-                hdr = f"{'Code':<5} {'Libellé':<44} {'Erreurs':>8}"
+                hdr = f"{'Code':<5} {_t('Libellé'):<44} {_t('Erreurs'):>8}"
                 if show_rate:
                     hdr += f" {'%req':>6}"
                 hdr += f" {'IPs':>6}"
             else:
-                title = {"country": "Pays", "asn": "Opérateur (ASN)", "service": "Service"}[gb]
-                hdr = f"{title:<40} {'Erreurs':>8} {'4xx':>7} {'5xx':>7}"
+                title = _t({"country": "Pays", "asn": "Opérateur (ASN)", "service": "Service"}[gb])
+                hdr = f"{title:<40} {_t('Erreurs'):>8} {'4xx':>7} {'5xx':>7}"
                 if show_rate:
                     hdr += f" {'%err':>6}"
                 hdr += f" {'IPs':>6}  Codes"
@@ -1124,14 +1294,18 @@ def print_table(rows, stats, meta, args, geo):
         for b in stats.values():
             for e in b.values():
                 global_codes.update(e["codes"])
-        print("\n=== Répartition globale par code", file=out)
+        print("\n" + _t("=== Répartition globale par code"), file=out)
         for code, n in global_codes.most_common():
             print(f"    {code} {status_label(code)[:40]:<40} : {n}", file=out)
 
 
+def _csv_delimiter() -> str:
+    return ";" if LANG == "fr" else ","          # attendu par Excel selon la langue
+
+
 def _csv_value(v, decimal: str):
     if isinstance(v, bool):
-        return "oui" if v else "non"
+        return _t("oui") if v else _t("non")
     if isinstance(v, float):
         return str(v).replace(".", decimal)
     return v
@@ -1142,8 +1316,8 @@ def print_csv(rows, stream=None, decimal="."):
     if not rows:
         return
     cols = [c for c in dict.fromkeys(k for r in rows for k in r) if not c.startswith("_")]
-    w = csv.writer(stream, delimiter=";")
-    w.writerow(cols)
+    w = csv.writer(stream, delimiter=_csv_delimiter())
+    w.writerow([_col(c) for c in cols])
     for r in rows:
         out = []
         for c in cols:
@@ -1201,7 +1375,7 @@ def parse_bw_time(s: str) -> int:
     """Durée au format BunkerWeb : 60, 60s, 1m, 1h, 1d... (nombre seul = secondes)."""
     m = BW_TIME_RE.match(str(s).strip())
     if not m:
-        raise argparse.ArgumentTypeError(f"durée invalide '{s}' (ex : 60, 30s, 1m, 1h, 1d)")
+        raise argparse.ArgumentTypeError(_t("durée invalide '{s}' (ex : 60, 30s, 1m, 1h, 1d)", s=s))
     return max(1, int(int(m.group(1)) * BW_TIME_UNITS[m.group(2)]))
 
 
@@ -1209,7 +1383,7 @@ def parse_rate(s: str) -> tuple[int, int, str]:
     """'2r/s' -> (2, 1, 's')"""
     m = RATE_RE.match(str(s).strip())
     if not m:
-        raise argparse.ArgumentTypeError(f"taux invalide '{s}' (ex : 2r/s, 60r/m)")
+        raise argparse.ArgumentTypeError(_t("taux invalide '{s}' (ex : 2r/s, 60r/m)", s=s))
     return int(m.group(1)), RATE_UNITS[m.group(2)], m.group(2)
 
 
@@ -1224,7 +1398,7 @@ class LimitRule:
             try:
                 self.regex = re.compile(pattern)
             except re.error as e:
-                raise argparse.ArgumentTypeError(f"regex LIMIT_REQ_URL invalide '{pattern}' : {e}")
+                raise argparse.ArgumentTypeError(_t("regex LIMIT_REQ_URL invalide '{pattern}' : {e}", pattern=pattern, e=e))
 
     @property
     def label(self) -> str:
@@ -1318,7 +1492,7 @@ def resolve_rate_settings(args):
         seen["/"] = LimitRule("/", rate, "LIMIT_REQ_RATE")
     for spec in args.limit_rule:
         if "=" not in spec:
-            raise argparse.ArgumentTypeError(f"--limit-rule attend REGEX=TAUX, reçu '{spec}'")
+            raise argparse.ArgumentTypeError(_t("--limit-rule attend REGEX=TAUX, reçu '{spec}'", spec=spec))
         pat, rate = spec.rsplit("=", 1)
         seen[pat] = LimitRule(pat, rate, f"--limit-rule {pat}")
     if args.limit_rate:
@@ -1492,7 +1666,7 @@ def analyse_rate(args, geo):
         try:
             fh = open_log(path)
         except OSError as ex:
-            print(f"[!] impossible d'ouvrir {path} : {ex}", file=sys.stderr)
+            print(_t("[!] impossible d'ouvrir {path} : {e}", path=path, e=ex), file=sys.stderr)
             continue
         try:
             with fh if fh is not sys.stdin else _nullctx(fh):
@@ -1582,7 +1756,7 @@ def analyse_rate(args, geo):
                         a_, _, e_, h_, i_, u_ = heapq.heappop(heap)
                         limit_event(a_, e_, h_, i_, u_)
         except (EOFError, gzip.BadGzipFile) as ex:
-            print(f"[!] {path} : archive tronquée ou corrompue ({ex}), lecture partielle",
+            print(_t("[!] {path} : archive tronquée ou corrompue ({e}), lecture partielle", path=path, e=ex),
                   file=sys.stderr)
     while heap:
         a_, _, e_, h_, i_, u_ = heapq.heappop(heap)
@@ -1647,7 +1821,7 @@ def build_rate_rows(entries, args, geo):
             if worst is None or ratio > worst[0]:
                 worst = (ratio, ridx, peak, uri, ts)
         row = {
-            "service": svc if args.scope == "service" else "(tous)",
+            "service": svc if args.scope == "service" else _t("(tous)"),
             "ip": ip,
             "privee": not addr.is_global,
             "liste_blanche": e.wl,
@@ -1790,28 +1964,36 @@ def rules_str(args) -> str:
     return " ; ".join(f"{r.pattern} -> {r.raw}" for r in args.limit_rules)
 
 
+RATE_LEGEND = (
+    'Légende : [WL] = IP en liste blanche (ignorée par Bad Behavior et Limit) ; p99/s = 99 % des secondes actives sous cette valeur ;\n'
+    '          Pic règle = max de requêtes sur une même URI dans la fenêtre BunkerWeb de la règle (r/s : seconde courante + précédente) ; Charge% = pic / limite ;\n'
+    "          429sim = refus simulés ; 429réel = 429 présents dans les logs ; BBmax = max de codes 'bad behavior' en {sec}s ; bans = bans simulés."
+)
+
+
 def print_rate_report(rows, meta, args, geo):
     out = sys.stdout
     bbm = meta["bad_behavior"]
-    print(f"=== Débit par IP et simulation Bad Behavior / Limit — {meta['range']}", file=out)
-    print(f"    fichiers : {meta['files']}  |  lignes lues : {meta['lines_read']}  |  "
-          f"requêtes dans la plage : {meta['requests_in_range']}  "
-          f"({meta['first']} -> {meta['last']})", file=out)
+    print(_t("=== Débit par IP et simulation Bad Behavior / Limit — {range}", range=meta["range"]), file=out)
+    print(_t("    fichiers : {files}  |  lignes lues : {read}  |  requêtes dans la plage : {req}  "
+             "({first} -> {last})", files=meta["files"], read=meta["lines_read"],
+             req=meta["requests_in_range"], first=meta["first"], last=meta["last"]), file=out)
     if args.bw_config:
-        print(f"    Configuration : {args.bw_config}", file=out)
+        print(f"    Configuration{_colon()} {args.bw_config}", file=out)
     for n in args.config_notes:
         print(f"    [config] {n}", file=out)
-    print(f"    Bad Behavior : CODES=\"{' '.join(map(str, bbm['status_codes']))}\" "
+    print(f"    Bad Behavior{_colon()} CODES=\"{' '.join(map(str, bbm['status_codes']))}\" "
           f"THRESHOLD={bbm['threshold']} COUNT_TIME={bbm['count_time_s']}s "
           f"BAN_TIME={bbm['ban_time_s']}s SCOPE={meta['scope']}", file=out)
-    print(f"    Limit Requests : {rules_str(args)}  |  horloge : {meta['clock_limit']}", file=out)
+    print(_t("    Limit Requests : {rules}  |  horloge : {clock}", rules=rules_str(args),
+             clock=meta["clock_limit"]), file=out)
     if meta["whitelist"]:
-        print(f"    Liste blanche : {' '.join(meta['whitelist'])}", file=out)
+        print(_t("    Liste blanche : {ips}", ips=" ".join(meta["whitelist"])), file=out)
     if geo:
         for s in geo.sources:
-            print(f"    GeoIP : {s}", file=out)
+            print(f"    GeoIP{_colon()} {s}", file=out)
     if not rows:
-        print("\nAucune requête sur la plage demandée.", file=out)
+        print("\n" + _t("Aucune requête sur la plage demandée."), file=out)
         return
 
     by_svc: dict[str, list] = defaultdict(list)
@@ -1821,14 +2003,14 @@ def print_rate_report(rows, meta, args, geo):
 
     hdr = f"{'IP':<34}"
     if geo:
-        hdr += f" {'Pays':<4} {'Opérateur':<20}"
-    hdr += (f" {'Requêtes':>9} {'p99/s':>6} {'pic/s':>6} {'pic/min':>7}"
-            f" {'Pic règle':>9} {'Règle':<12} {'Charge%':>7} {'429sim':>7} {'429réel':>7}"
+        hdr += f" {_cc():<4} {_t('Opérateur'):<20}"
+    hdr += (f" {_t('Requêtes'):>9} {'p99/s':>6} {_t('pic/s'):>6} {'pic/min' if LANG == 'fr' else 'pk/min':>7}"
+            f" {_t('Pic règle'):>9} {_t('Règle'):<12} {_t('Charge%'):>7} {'429sim':>7} {_t('429réel'):>7}"
             f" {'BBmax':>6} {'bans':>5}")
     for svc in svc_order:
         lst = by_svc[svc]
         tot = sum(r["requetes"] for r in lst)
-        print(f"\n--- Service : {svc} — {tot} requêtes, {len(lst)} IP", file=out)
+        print("\n" + _t("--- Service : {svc} — {n} requêtes, {ips} IP", svc=svc, n=tot, ips=len(lst)), file=out)
         print(hdr, file=out)
         print("-" * len(hdr), file=out)
         for r in lst[: args.top or None]:
@@ -1842,78 +2024,78 @@ def print_rate_report(rows, meta, args, geo):
                      f" {r['bb_max_fenetre']:>6} {r['bb_bans_simules']:>5}")
             print(line, file=out)
             if args.urls and r["lim_url"]:
-                print(f"{'':6}pic : {r['lim_pic']} req sur {r['lim_url'][:90]} ({r['lim_a']})", file=out)
+                print(" " * 6 + _t("pic : {n} req sur {url} ({at})", n=r["lim_pic"],
+                                     url=r["lim_url"][:90], at=r["lim_a"]), file=out)
 
-    print("\nLégende : [WL] = IP en liste blanche (ignorée par Bad Behavior et Limit) ; p99/s = 99 % des "
-          "secondes actives sous cette valeur ;\n          Pic règle = max de requêtes sur une même URI dans "
-          "la fenêtre BunkerWeb de la règle (r/s : seconde courante + précédente) ; Charge% = pic / limite ;\n"
-          "          429sim = refus simulés ; 429réel = 429 présents dans les logs ; BBmax = max de codes "
-          f"'bad behavior' en {bbm['count_time_s']}s ; bans = bans simulés.", file=out)
+    print("\n" + _t(RATE_LEGEND, sec=bbm["count_time_s"]), file=out)
 
     bb_table, lim_tables = threshold_tables(rows, args)
     sug = suggest(rows, bb_table, lim_tables, args)
     n_cand = sum(1 for r in rows if not r["liste_blanche"])
-    print(f"\n=== Impact de BAD_BEHAVIOR_THRESHOLD (COUNT_TIME={bbm['count_time_s']}s) — "
-          f"{n_cand} couples service/IP hors liste blanche", file=out)
-    print(f"    {'Seuil':>6} {'IP bannies':>11} {'publiques':>10} {'privées':>8}", file=out)
+    print("\n" + _t("=== Impact de BAD_BEHAVIOR_THRESHOLD (COUNT_TIME={sec}s) — {n} couples service/IP "
+                    "hors liste blanche", sec=bbm["count_time_s"], n=n_cand), file=out)
+    print(f"    {_t('Seuil'):>6} {_t('IP bannies'):>11} {_t('publiques'):>10} {_t('privées'):>8}", file=out)
     for l in bb_table:
-        mark = "  <- configuré" if l["actuel"] else ""
+        mark = "  <- " + _t("configuré") if l["actuel"] else ""
         if l["threshold"] == sug["BAD_BEHAVIOR_THRESHOLD"]:
-            mark += "  <- suggéré"
+            mark += "  <- " + _t("suggéré")
         print(f"    {l['threshold']:>6} {l['ips']:>11} {l['ips_publiques']:>10} {l['ips_privees']:>8}{mark}",
               file=out)
     for t, s in zip(lim_tables, sug["limit"]):
-        print(f"\n=== Impact de {t['variable']} (LIMIT_REQ_URL = {t['url']}, configuré {t['rate']}, "
-              f"pic observé {t['pic_max']})", file=out)
-        print(f"    {'Taux':>8} {'IP limitées':>12} {'publiques':>10} {'privées':>8}", file=out)
+        print("\n" + _t("=== Impact de {var} (LIMIT_REQ_URL = {url}, configuré {rate}, pic observé {peak})",
+                        var=t["variable"], url=t["url"], rate=t["rate"], peak=t["pic_max"]), file=out)
+        print(f"    {_t('Taux'):>8} {_t('IP limitées'):>12} {_t('publiques'):>10} {_t('privées'):>8}", file=out)
         for l in t["lines"]:
-            mark = "  <- configuré" if l["actuel"] else ""
+            mark = "  <- " + _t("configuré") if l["actuel"] else ""
             if l["rate"] == s["suggestion"]:
-                mark += "  <- suggéré"
+                mark += "  <- " + _t("suggéré")
             print(f"    {l['rate']:>8} {l['ips']:>12} {l['ips_publiques']:>10} {l['ips_privees']:>8}{mark}",
                   file=out)
 
     thresholds, mat = bb_matrix(rows, args)
-    print(f"\n=== Bad Behavior : IP publiques bannies selon THRESHOLD (colonnes) et COUNT_TIME (lignes)",
+    print("\n" + _t("=== Bad Behavior : IP publiques bannies selon THRESHOLD (colonnes) et COUNT_TIME (lignes)"),
           file=out)
-    print("    " + f"{'COUNT_TIME':>11}" + "".join(f"{t:>6}" for t in thresholds) + "   seuil suggéré", file=out)
+    print("    " + f"{'COUNT_TIME':>11}" + "".join(f"{t:>6}" for t in thresholds) + "   " + _t("seuil suggéré"), file=out)
     for l in mat:
         mark = " *" if l["configure"] else "  "
         sug_s = (f"{l['suggestion']} ({l['suggestion'] / l['count_time']:.2f} err/s)"
                  if l["suggestion"] else "-")
         print(f"  {mark}{l['count_time']:>10}s" + "".join(f"{l['cells'][t][0]:>6}" for t in thresholds)
               + f"   {sug_s}", file=out)
-    print("    * = COUNT_TIME configuré. Une IP est bannie quand elle cumule THRESHOLD codes "
-          "'bad behavior' sur COUNT_TIME secondes glissantes.", file=out)
+    print(_t("    * = COUNT_TIME configuré. Une IP est bannie quand elle cumule THRESHOLD codes "
+             "'bad behavior' sur COUNT_TIME secondes glissantes."), file=out)
 
     imp = _impacted(rows, args, sug)
-    print(f"\n=== Suggestions (au plus {args.target_pct} % des IP publiques hors liste blanche impactées)",
+    print("\n" + _t("=== Suggestions (au plus {pct} % des IP publiques hors liste blanche impactées)", pct=args.target_pct),
           file=out)
-    print(f"    BAD_BEHAVIOR_THRESHOLD = {sug['BAD_BEHAVIOR_THRESHOLD']}  (configuré : {args.bb_threshold})",
+    print(_t("    BAD_BEHAVIOR_THRESHOLD = {val}  (configuré : {cur})", val=sug["BAD_BEHAVIOR_THRESHOLD"],
+             cur=args.bb_threshold),
           file=out)
     for s in sug["limit"]:
-        print(f"    {s['variable']} = {s['suggestion']}  (URL {s['url']}, configuré : {s['actuel']})", file=out)
+        print(_t("    {var} = {val}  (URL {url}, configuré : {cur})", var=s["variable"],
+                 val=s["suggestion"], url=s["url"], cur=s["actuel"]), file=out)
     if imp["private"]:
-        print("    IP privées impactées, absentes de la liste blanche -> à ajouter à WHITELIST_IP :", file=out)
+        print(_t("    IP privées impactées, absentes de la liste blanche -> à ajouter à WHITELIST_IP :"), file=out)
         print(f"      {' '.join(imp['private'])}", file=out)
     pub = [r for r in imp["bb"] if not r["privee"]]
     if pub:
-        print(f"    IP publiques encore bannies avec THRESHOLD={sug['BAD_BEHAVIOR_THRESHOLD']} "
-              "(à vérifier / whitelister si légitimes) :", file=out)
+        print(_t("    IP publiques encore bannies avec THRESHOLD={val} (à vérifier / whitelister si légitimes) :",
+                 val=sug["BAD_BEHAVIOR_THRESHOLD"]), file=out)
         for r in pub[:15]:
             g = f" ({geo.short(r['ip'])})" if geo else ""
-            print(f"      {r['service']:<26} {r['ip']:<39} max {r['bb_max_fenetre']} en "
-                  f"{bbm['count_time_s']}s{g}", file=out)
+            print(f"      {r['service']:<26} {r['ip']:<39} max {r['bb_max_fenetre']} "
+                  f"{_t('en')} {bbm['count_time_s']}s{g}", file=out)
     for s, col, hit in imp["limit"]:
         pub = [r for r in hit if not r["privee"]]
         if pub:
-            print(f"    IP publiques encore limitées avec {s['variable']}={s['suggestion']} (URL {s['url']}) :",
+            print(_t("    IP publiques encore limitées avec {var}={val} (URL {url}) :", var=s["variable"],
+                     val=s["suggestion"], url=s["url"]),
                   file=out)
             for r in pub[:15]:
                 g = f" ({geo.short(r['ip'])})" if geo else ""
-                print(f"      {r['service']:<26} {r['ip']:<39} pic {r[col]}{g}", file=out)
-    print("    NB : les logs reflètent la configuration actuelle (IP déjà bannies -> 403/444, "
-          "requêtes déjà limitées -> 429).", file=out)
+                print(f"      {r['service']:<26} {r['ip']:<39} {_t('pic')} {r[col]}{g}", file=out)
+    print(_t("    NB : les logs reflètent la configuration actuelle (IP déjà bannies -> 403/444, "
+             "requêtes déjà limitées -> 429)."), file=out)
 
 
 def print_rate_csv(rows, stream=None, decimal="."):
@@ -1925,25 +2107,26 @@ def write_thresholds_csv(path: Path, rows, args, decimal):
     bb_t, lim_t = threshold_tables(rows, args)
     sug = suggest(rows, bb_t, lim_t, args)
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f, delimiter=";")
-        w.writerow(["parametre", "url", "valeur", "ips_impactees", "ips_publiques", "ips_privees",
-                    "configure", "suggestion"])
+        w = csv.writer(f, delimiter=_csv_delimiter())
+        w.writerow([_col(c) for c in ("parametre", "url", "valeur", "ips_impactees", "ips_publiques",
+                                      "ips_privees", "configure", "suggestion")])
+        yes = _t("oui")
         for l in bb_t:
             w.writerow(["BAD_BEHAVIOR_THRESHOLD", "", l["threshold"], l["ips"], l["ips_publiques"],
-                        l["ips_privees"], "oui" if l["actuel"] else "",
-                        "oui" if l["threshold"] == sug["BAD_BEHAVIOR_THRESHOLD"] else ""])
+                        l["ips_privees"], yes if l["actuel"] else "",
+                        yes if l["threshold"] == sug["BAD_BEHAVIOR_THRESHOLD"] else ""])
         thresholds, mat = bb_matrix(rows, args)
         for l in mat:
             for t in thresholds:
                 pub, priv = l["cells"][t]
                 w.writerow([f"BAD_BEHAVIOR (COUNT_TIME={l['count_time']}s)", "", t, pub + priv, pub, priv,
-                            "oui" if l["configure"] and t == args.bb_threshold else "",
-                            "oui" if t == l["suggestion"] else ""])
+                            yes if l["configure"] and t == args.bb_threshold else "",
+                            yes if t == l["suggestion"] else ""])
         for t, s in zip(lim_t, sug["limit"]):
             for l in t["lines"]:
                 w.writerow([t["variable"], t["url"], l["rate"], l["ips"], l["ips_publiques"],
-                            l["ips_privees"], "oui" if l["actuel"] else "",
-                            "oui" if l["rate"] == s["suggestion"] else ""])
+                            l["ips_privees"], yes if l["actuel"] else "",
+                            yes if l["rate"] == s["suggestion"] else ""])
 
 
 def export_csv(args, rows, writer, extra=None):
@@ -1951,14 +2134,14 @@ def export_csv(args, rows, writer, extra=None):
     path = Path(args.csv)
     if path.parent and not path.parent.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-    decimal = "." if args.csv_dot else ","
+    decimal = "." if args.csv_dot or LANG != "fr" else ","
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         writer(rows, f, decimal)
-    print(f"[i] export CSV : {path} ({len(rows)} lignes)", file=sys.stderr)
+    print(_t("[i] export CSV : {path} ({n} lignes)", path=path, n=len(rows)), file=sys.stderr)
     if extra:
         xpath = path.with_name(path.stem + "_seuils" + (path.suffix or ".csv"))
         extra(xpath, decimal)
-        print(f"[i] export CSV : {xpath} (impact des seuils + suggestions)", file=sys.stderr)
+        print(_t("[i] export CSV : {path} (impact des seuils + suggestions)", path=xpath), file=sys.stderr)
 
 
 def list_services(args, start, end):
@@ -1985,7 +2168,7 @@ def list_services(args, start, end):
                         errs[h] += 1
         except (OSError, EOFError, gzip.BadGzipFile) as e:
             print(f"[!] {path} : {e}", file=sys.stderr)
-    print(f"{'Service':<45} {'Requêtes':>12} {'4xx/5xx':>10} {'%':>6}")
+    print(f"{'Service':<45} {_t('Requêtes'):>12} {'4xx/5xx':>10} {'%':>6}")
     for h, n in c.most_common():
         print(f"{h:<45} {n:>12} {errs[h]:>10} {100 * errs[h] / n:>6.1f}")
 
@@ -2229,7 +2412,7 @@ def write_html(path: str, content: str):
     if pth.parent and not pth.parent.exists():
         pth.parent.mkdir(parents=True, exist_ok=True)
     pth.write_text(content, encoding="utf-8")
-    print(f"[i] rapport HTML : {pth}", file=sys.stderr)
+    print(_t("[i] rapport HTML : {path}", path=pth), file=sys.stderr)
 
 
 # --- mode errors -------------------------------------------------------------
@@ -2639,7 +2822,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--html-rows", type=int, default=500, metavar="N",
                    help="avec --html : lignes max par tableau (défaut : 500, 0 = toutes)")
     p.add_argument("--lang", choices=["fr", "en"], default="fr",
-                   help="langue du rapport HTML et des libellés (défaut : fr)")
+                   help="langue des rapports, exports et messages (défaut : fr). En anglais, le CSV est séparé "
+                        "par des virgules, avec des décimales en point")
     p.add_argument("--csv-dot", action="store_true",
                    help="avec --csv : décimales avec un point au lieu d'une virgule")
 
@@ -2668,7 +2852,8 @@ def rate_report(argv: list[str]) -> dict:
         args.last = parse_duration(args.last)
     args.files = expand_inputs(args.paths, args.pattern, args.recursive)
     if not args.files:
-        raise ValueError(f"aucun fichier de log trouvé ({' '.join(args.paths)}, motif {args.pattern})")
+        raise ValueError(_t("aucun fichier de log trouvé ({paths}, motif {pattern})", paths=" ".join(args.paths),
+                            pattern=args.pattern))
     rng_start, rng_end, _ = compute_range(args)
     args.files = select_files(args.files, rng_start, rng_end, False)
     if args.top_ips is None:
@@ -2729,6 +2914,9 @@ def rate_report(argv: list[str]) -> dict:
 
 def main(argv=None):
     p = build_parser()
+    raw = sys.argv[1:] if argv is None else argv
+    if "en" in [b for a, b in zip(raw, raw[1:]) if a == "--lang"] or "--lang=en" in raw:
+        set_lang("en")          # messages d'erreur de l'analyse des options
     args = p.parse_args(argv)
     set_lang(args.lang)
 
@@ -2736,12 +2924,12 @@ def main(argv=None):
         dest = Path(args.geoip_dir) if args.geoip_dir else default_geoip_dir()
         sys.exit(geoip_update(dest, args.geoip_city))
     if args.geoip_city:
-        p.error("--geoip-city s'utilise avec --geoip-update")
+        p.error(_t("--geoip-city s'utilise avec --geoip-update"))
 
     if args.until and not args.since and (args.last or args.period):
-        p.error("--until s'utilise avec --since")
+        p.error(_t("--until s'utilise avec --since"))
     if (args.date or args.previous) and not args.period:
-        p.error("--date / --previous s'utilisent avec --period")
+        p.error(_t("--date / --previous s'utilisent avec --period"))
     args.last_raw = args.last
     if args.last:
         try:
@@ -2755,11 +2943,11 @@ def main(argv=None):
 
     args.files = expand_inputs(args.paths, args.pattern, args.recursive)
     if not args.files:
-        p.error("aucun fichier de log à analyser")
+        p.error(_t("aucun fichier de log à analyser"))
     rng_start, rng_end, _ = compute_range(args)
     args.files = select_files(args.files, rng_start, rng_end, args.verbose)
     if args.verbose:
-        print(f"[i] {len(args.files)} fichier(s) analysé(s) :", file=sys.stderr)
+        print(_t("[i] {n} fichier(s) analysé(s) :", n=len(args.files)), file=sys.stderr)
         for f in args.files:
             print(f"    {f}", file=sys.stderr)
 
@@ -2770,26 +2958,26 @@ def main(argv=None):
     if args.top_ips is None:
         args.top_ips = 3
     if args.by_service and args.group_by == "service":
-        p.error("--by-service et --group-by service ne se combinent pas")
+        p.error(_t("--by-service et --group-by service ne se combinent pas"))
     if args.mode == "rate":
         try:
             resolve_rate_settings(args)
         except (argparse.ArgumentTypeError, OSError, ValueError) as e:
             p.error(str(e))
     elif args.bw_config:
-        p.error("--bw-config s'utilise avec --mode rate")
+        p.error(_t("--bw-config s'utilise avec --mode rate"))
     if args.mode == "rate" and args.bucket != "none":
-        p.error("--bucket n'est pas disponible en mode rate (utilisez --since/--until)")
+        p.error(_t("--bucket n'est pas disponible en mode rate (utilisez --since/--until)"))
     geo = None
     if args.geoip or (args.mode == "errors" and args.group_by in ("country", "asn")):
         geo = GeoIP(args.geoip_dir, args.verbose)
         if not geo.available:
-            p.error("aucune base GeoIP trouvée : lancez d'abord "
-                    f"'{Path(sys.argv[0]).name} --geoip-update' (ou indiquez --geoip-dir)")
+            p.error(_t("aucune base GeoIP trouvée : lancez d'abord '{prog} --geoip-update' (ou indiquez --geoip-dir)",
+                       prog=Path(sys.argv[0]).name))
         if args.group_by == "country" and geo.loc is None:
-            p.error("--group-by country nécessite une base pays/ville")
+            p.error(_t("--group-by country nécessite une base pays/ville"))
         if args.group_by == "asn" and geo.asn is None:
-            p.error("--group-by asn nécessite une base ASN")
+            p.error(_t("--group-by asn nécessite une base ASN"))
 
     if args.mode == "rate":
         entries, meta = analyse_rate(args, geo)
@@ -2801,9 +2989,9 @@ def main(argv=None):
             write_html(args.html, html_rate_report(rows, meta, args, geo))
         if args.format == "json":
             bb_t, lim_t = threshold_tables(rows, args)
-            json.dump({"meta": meta, "bad_behavior_thresholds": bb_t, "limit_rates": lim_t,
+            json.dump(_tkeys({"meta": meta, "bad_behavior_thresholds": bb_t, "limit_rates": lim_t,
                        "suggestions": suggest(rows, bb_t, lim_t, args),
-                       "results": rows[: args.top or None] if not args.by_service else rows},
+                       "results": rows[: args.top or None] if not args.by_service else rows}),
                       sys.stdout, indent=2, ensure_ascii=False)
             print()
         elif args.format == "csv":
@@ -2829,7 +3017,7 @@ def main(argv=None):
 
     if args.format == "json":
         rows = [{k: v for k, v in r.items() if not k.startswith("_")} for r in rows]
-        json.dump({"meta": meta, "results": rows}, sys.stdout, indent=2, ensure_ascii=False)
+        json.dump(_tkeys({"meta": meta, "results": rows}), sys.stdout, indent=2, ensure_ascii=False)
         print()
     elif args.format == "csv":
         print_csv(rows)

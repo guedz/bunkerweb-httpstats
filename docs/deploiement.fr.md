@@ -1,5 +1,7 @@
 # Déployer HTTP Stats
 
+[English](deployment.md) · Français
+
 HTTP Stats lit des **fichiers** de logs d'accès depuis le conteneur de l'**interface web**. Il faut donc :
 
 1. que BunkerWeb écrive ses logs d'accès dans un fichier ;
@@ -29,7 +31,7 @@ l'UI. Le volume des logs y est déjà monté dans `bw-ui`.
 services:
   bw-scheduler:
     environment:
-      EXTERNAL_PLUGIN_URLS: "https://github.com/guedz/bunkerweb-httpstats/releases/download/v1.0.1/httpstats.zip"
+      EXTERNAL_PLUGIN_URLS: "https://github.com/guedz/bunkerweb-httpstats/releases/download/v1.0.2/httpstats.zip"
       USE_HTTPSTATS: "yes"
   bw-ui:
     environment:
@@ -70,7 +72,7 @@ services:
       - bw-logs:/var/log/bunkerweb
   bw-scheduler:
     environment:
-      EXTERNAL_PLUGIN_URLS: "https://github.com/guedz/bunkerweb-httpstats/releases/download/v1.0.1/httpstats.zip"
+      EXTERNAL_PLUGIN_URLS: "https://github.com/guedz/bunkerweb-httpstats/releases/download/v1.0.2/httpstats.zip"
       ACCESS_LOG_1: "/var/log/bunkerweb/bunkerweb_access.log"
       USE_HTTPSTATS: "yes"
   bw-ui:
@@ -99,7 +101,7 @@ services:
   bunkerweb-all-in-one:
     environment:
       SERVICE_UI: "yes"
-      EXTERNAL_PLUGIN_URLS: "https://github.com/guedz/bunkerweb-httpstats/releases/download/v1.0.1/httpstats.zip"
+      EXTERNAL_PLUGIN_URLS: "https://github.com/guedz/bunkerweb-httpstats/releases/download/v1.0.2/httpstats.zip"
       USE_HTTPSTATS: "yes"
       HTTPSTATS_WORK_DIR: "/data/httpstats"
 ```
@@ -109,9 +111,11 @@ services:
 Dans `/etc/bunkerweb/variables.env` :
 
 ```conf
-EXTERNAL_PLUGIN_URLS=https://github.com/guedz/bunkerweb-httpstats/releases/download/v1.0.1/httpstats.zip
+EXTERNAL_PLUGIN_URLS=https://github.com/guedz/bunkerweb-httpstats/releases/download/v1.0.2/httpstats.zip
 USE_HTTPSTATS=yes
 ```
+
+Ce déploiement n'a pas encore été testé.
 
 ## Vérifier
 

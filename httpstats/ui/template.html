@@ -240,7 +240,7 @@
               <select class="form-select form-select-sm" id="hs-text_format" name="text_format">{{ opt('table', t.table, f.text_format) }}{{ opt('json', 'JSON', f.text_format) }}</select>
               <div class="form-text">--format</div></div>
             <div class="col-sm-4 col-lg-2 pt-lg-4">{{ check('geoip', t.geoip, t.geoip_help) }}</div>
-            <div class="col-sm-4 col-lg-2 pt-lg-4">{{ check('csv_dot', t.csv_dot, '--csv-dot') }}</div>
+            <div class="col-sm-4 col-lg-2 pt-lg-4">{% if t.csv_dot %}{{ check('csv_dot', t.csv_dot, '--csv-dot') }}{% endif %}</div>
           </div>
           <div class="form-text">{{ t.exports_help }}</div>
         </div>

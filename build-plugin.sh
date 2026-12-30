@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 cp bw_http_errors.py httpstats/ui/httpstats_engine.py
-cp httpstats/README.md README.md   # affiché à l'accueil du dépôt
+cp httpstats/README.md httpstats/README.fr.md .   # affichés à l'accueil du dépôt
 chmod +x httpstats/ui/httpstats_runner.py
 find httpstats -name __pycache__ -type d -prune -exec rm -rf {} +
 rm -f httpstats.zip

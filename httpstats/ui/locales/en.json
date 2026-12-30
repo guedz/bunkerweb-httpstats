@@ -101,7 +101,7 @@
  "table": "Table",
  "geoip": "GeoIP (country, operator)",
  "geoip_help": "BunkerWeb .mmdb databases",
- "csv_dot": "CSV: dot decimal",
+ "csv_dot": "",
  "exports_help": "Each analysis produces the HTML report, the full CSV (plus the thresholds CSV in rate mode) and the script's text output.",
  "run": "Run the analysis",
  "list_services": "List services found in the logs",

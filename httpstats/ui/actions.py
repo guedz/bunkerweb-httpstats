@@ -108,7 +108,7 @@ def _t(key: str, **values) -> str:
 
 
 def _engine_lang() -> str:
-    """Langue du rapport : le moteur connaît fr et en."""
+    """Langue des rapports et exports : le moteur connaît fr et en."""
     return "fr" if _lang() == "fr" else "en"
 
 
@@ -586,6 +586,8 @@ def httpstats(**kwargs):
             name, mime, ext = DOWNLOADS[kind]
             if kind == "output" and (_read_json(run_dir / "run.json", {}) or {}).get("form", {}).get("text_format") == "json":
                 mime, ext = "application/json", "json"
+            if kind == "seuils" and _engine_lang() == "en":
+                ext = "thresholds.csv"
             path = run_dir / name
             if not path.is_file():
                 raise ValueError(_t("err_no_file"))
